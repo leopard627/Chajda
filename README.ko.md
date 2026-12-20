@@ -10,18 +10,7 @@ macOS에서 한글 파일과 폴더를 이름으로 찾는 검색 앱입니다. 
 
 macOS 14 이상에서 Apple Silicon과 Intel Mac을 지원합니다. [Homebrew](https://brew.sh/)로 설치하세요.
 
-**0.2.0은 Apple 공증 전 버전입니다.** macOS가 배포용 앱의 실행을 차단할 수 있습니다. Xcode가 설치된 맥에서는 다음 명령으로 소스를 빌드해 실행할 수 있습니다. Homebrew가 빌드에 필요한 Rust도 설치합니다.
-
-```sh
-brew tap leopard627/tap
-brew trust --formula leopard627/tap/chajda-source
-brew install --formula leopard627/tap/chajda-source
-chajda
-```
-
-이미 rustup을 쓴다면 설치 줄을 `HOMEBREW_CHAJDA_RUST_BIN="$(dirname "$(rustup which cargo)")" brew install --formula --with-local-rust leopard627/tap/chajda-source`로 바꾸면 됩니다. 제거하려면 `brew uninstall leopard627/tap/chajda-source`를 실행하세요.
-
-### 미리 빌드된 앱
+배포용 공용 앱은 Developer ID 서명과 Apple 공증을 받았습니다.
 
 ```sh
 brew tap leopard627/tap
@@ -34,7 +23,22 @@ open -a Chajda
 
 [릴리스](https://github.com/leopard627/Chajda/releases/latest)에서 공용 ZIP을 내려받아 Chajda.app을 응용 프로그램 폴더에 옮겨도 됩니다. 창을 닫아도 메뉴 막대에서 계속 실행됩니다. 완전히 종료하려면 ⌘Q를 누르세요. 화면 언어는 macOS의 언어 및 지역 설정을 따릅니다.
 
- 첫 실행 시 바탕화면, 문서, 다운로드에 대한 접근 요청이 뜨면 검색할 폴더만 허용하세요. 사이드바의 **폴더 추가**로 다른 위치를 선택할 수 있습니다. 위치를 우클릭해 제외해도 원본은 유지됩니다.
+첫 실행 시 바탕화면, 문서, 다운로드에 대한 접근 요청이 뜨면 검색할 폴더만 허용하세요. 사이드바의 **폴더 추가**로 다른 위치를 선택할 수 있습니다. 위치를 우클릭해 제외해도 원본은 유지됩니다.
+
+### Homebrew로 직접 빌드하기
+
+Xcode가 설치된 맥에서 직접 빌드하려면 다음 명령을 실행하세요. Homebrew가 빌드에 필요한 Rust도 설치합니다.
+
+```sh
+brew tap leopard627/tap
+brew trust --formula leopard627/tap/chajda-source
+brew install --formula leopard627/tap/chajda-source
+chajda
+```
+
+이미 rustup을 쓴다면 설치 줄을 `HOMEBREW_CHAJDA_RUST_BIN="$(dirname "$(rustup which cargo)")" brew install --formula --with-local-rust leopard627/tap/chajda-source`로 바꾸면 됩니다. 제거하려면 `brew uninstall leopard627/tap/chajda-source`를 실행하세요.
+
+## 검색
 
 | 입력 | 검색 방식 |
 | --- | --- |
@@ -81,7 +85,7 @@ open dist/Chajda.app
 
 `make engine`이 Rust 정적 라이브러리를 먼저 만듭니다. Swift 패키지만 따로 실행할 때도 이 단계가 필요합니다. `make demo`는 임시 샘플 폴더로 디버그 앱을 실행하고 화면을 `.build/check.png`로 저장합니다. 테스트는 임시 폴더를 사용합니다. `CHAJDA_SAMPLE=1 make test`를 실행하면 기본 세 폴더의 실제 이름을 읽어 검색 결과 건수와 시간을 추가로 확인합니다.
 
-위 명령으로 직접 빌드한 결과는 현재 Mac 아키텍처용입니다. 로컬 임시 서명만 적용되며 Apple Developer ID 서명과 공증은 포함하지 않습니다. 다른 Mac에서 내려받은 앱의 실행이 차단되면 소스에서 빌드할 수 있습니다.
+위 명령으로 직접 빌드한 결과는 현재 Mac 아키텍처용입니다. 로컬 임시 서명만 적용되며 Apple Developer ID 서명과 공증은 포함하지 않습니다.
 
 두 아키텍처의 Rust 타깃을 설치한 뒤 `make universal`로 공용 빌드를 만들 수 있습니다. 자세한 명령은 [영문 설명](README.md#build-from-source)을 참고하세요.
 

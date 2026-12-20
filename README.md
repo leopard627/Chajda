@@ -10,18 +10,7 @@ Find files and folders by name on your Mac. Type Korean initials, leave out spac
 
 macOS 14 or later · Apple Silicon and Intel · English and Korean
 
-**Version 0.2.0 is not Apple-notarized.** macOS may block the prebuilt app. To build locally with Homebrew and Xcode, use the following commands. Homebrew installs Rust as a build dependency.
-
-```sh
-brew tap leopard627/tap
-brew trust --formula leopard627/tap/chajda-source
-brew install --formula leopard627/tap/chajda-source
-chajda
-```
-
-If you already use rustup, you can replace the install line with `HOMEBREW_CHAJDA_RUST_BIN="$(dirname "$(rustup which cargo)")" brew install --formula --with-local-rust leopard627/tap/chajda-source`. Use `brew uninstall leopard627/tap/chajda-source` to remove this build.
-
-### Prebuilt app
+The universal app is signed with Developer ID and notarized by Apple. Install it from Homebrew or [download the ZIP](https://github.com/leopard627/Chajda/releases/latest).
 
 ```sh
 brew tap leopard627/tap
@@ -32,9 +21,22 @@ open -a Chajda
 
 The trust step applies only to the Chajda cask. On older Homebrew versions without a `trust` command, skip that line.
 
-Alternatively, download the universal ZIP from [Releases](https://github.com/leopard627/Chajda/releases/latest) and move Chajda.app to Applications. To update or remove a Homebrew installation, use `brew upgrade --cask leopard627/tap/chajda` or `brew uninstall --cask leopard627/tap/chajda`. Use `--zap` with uninstall to remove the index and preferences too.
+If you downloaded the ZIP, move Chajda.app to Applications. To update or remove a Homebrew installation, use `brew upgrade --cask leopard627/tap/chajda` or `brew uninstall --cask leopard627/tap/chajda`. Use `--zap` with uninstall to remove the index and preferences too.
 
 Allow access to the folders you want to search. Chajda starts with Desktop, Documents and Downloads. Add a folder from the sidebar or right-click a location to remove it from search. Chajda follows the app language selected in macOS Language & Region settings.
+
+### Optional local build with Homebrew
+
+This alternative requires Xcode. Homebrew installs Rust as a build dependency.
+
+```sh
+brew tap leopard627/tap
+brew trust --formula leopard627/tap/chajda-source
+brew install --formula leopard627/tap/chajda-source
+chajda
+```
+
+If you already use rustup, you can replace the install line with `HOMEBREW_CHAJDA_RUST_BIN="$(dirname "$(rustup which cargo)")" brew install --formula --with-local-rust leopard627/tap/chajda-source`. Use `brew uninstall leopard627/tap/chajda-source` to remove this build.
 
 ## Search
 
