@@ -114,6 +114,7 @@ struct StatusMenu: View {
     Button(L("찾다 종료")) { NSApp.terminate(nil) }.keyboardShortcut("q")
   }
   func show() {
+    QuickPanel.shared.dismiss()
     NSApp.activate(ignoringOtherApps: true)
     openWindow(id: "search")
     model.focusToken += 1

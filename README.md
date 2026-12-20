@@ -1,6 +1,8 @@
 # Chajda · 찾다
 
-English · [한국어](README.ko.md) · Developed by [Alpsoft Inc.](https://alpsoft.io)
+**English** · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md)
+
+[Alpsoft Inc.](https://alpsoft.io) · [MIT](LICENSE)
 
 Find files and folders by name on your Mac. Type Korean initials, leave out spaces, or keep typing when the keyboard is still set to English. Chajda runs locally with a Rust search engine and a SwiftUI interface.
 
@@ -61,6 +63,8 @@ Relevance sorting puts original spelling ahead of accent-insensitive matches. Th
 
 ## Keyboard
 
+Use the global shortcut to open a compact search panel on the current Space, on the display under your pointer. Type right away. Press Esc, click outside or use the shortcut again to dismiss it. Your main window keeps its search and filters. Quick search shows up to 200 matches from all indexed locations. For more results or filters, open the main window from the menu bar.
+
 | Shortcut | Action |
 | --- | --- |
 | Global shortcut | Off by default. Choose ⌥ Space or another combination to open search from other apps. |
@@ -98,6 +102,6 @@ open dist/Chajda.app
 
 For a local universal build, run `rustup target add aarch64-apple-darwin x86_64-apple-darwin` and `make universal`. Local builds use ad hoc signing. The Rust static library is linked through a C interface. Run `make engine` before using Swift Package Manager directly.
 
-`make demo` renders a screenshot with temporary example files. `CHAJDA_PROBE=1 Scripts/demo.sh` checks the shortcut registration, preview panel, background lifetime and window reopening on a logged-in Mac. The probe reserves two test combinations temporarily and checks conflict handling and release. Normal tests use temporary files. The optional `CHAJDA_SAMPLE=1 make test` reads filenames in the three default locations and reports aggregate counts and timings.
+`make demo` renders a screenshot with temporary example files. `CHAJDA_PROBE=1 Scripts/demo.sh` checks the shortcut registration, preview panel, background lifetime, foreground app, keyboard focus, quick results and reopening on a logged-in Mac. The probe reserves two test combinations temporarily and checks conflict handling and release. Normal tests use temporary files. The optional `CHAJDA_SAMPLE=1 make test` reads filenames in the three default locations and reports aggregate counts and timings.
 
 [MIT license](LICENSE) · [Third-party notices](THIRD-PARTY.txt)

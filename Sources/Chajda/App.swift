@@ -55,7 +55,6 @@ struct MainView: View {
   @ObservedObject var model: Model
   @FocusState private var focused: Bool
   @State private var monitor: Any?
-  @Environment(\.openWindow) private var openWindow
   var body: some View {
     HStack(spacing: 0) {
       SidePanel(model: model)
@@ -80,14 +79,10 @@ struct MainView: View {
     .onAppear {
       model.start()
       if !model.demo || model.probe {
-        let open = openWindow
-        let state = model
-        let registered = Shortcut.shared.register(model.hotKey) {
+        let registered = Shortcut.shared.register(model.hotKey) { [weak model] in
+          guard let model else { return }
           Preview.shared.close()
-          NSApp.activate(ignoringOtherApps: true)
-          open(id: "search")
-          state.showOptions = false
-          state.focusToken += 1
+          QuickPanel.shared.toggle(model)
         }
         if !registered {
           model.hotKeyError = (model.hotKey?.label ?? "") + " · " + L("단축키 사용 중")
@@ -284,16 +279,31 @@ struct MainView: View {
           print("Quick Look: visible")
           Preview.shared.close()
           window.performClose(nil)
+          NSApp.deactivate()
           DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
             guard !window.isVisible else { exit(4) }
             print("Background: running")
+            let front = NSWorkspace.shared.frontmostApplication?.processIdentifier
+            let original = model.text
             Shortcut.shared.invokeForTest()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
-              guard NSApp.windows.contains(where: { $0.title == L("찾다") && $0.isVisible }) else {
-                exit(5)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+              let panel = QuickPanel.shared
+              guard !window.isVisible, panel.ready,
+                NSWorkspace.shared.frontmostApplication?.processIdentifier == front
+              else { exit(5) }
+              panel.typeForTest("ruswjrtj")
+              DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                guard panel.checkForTest(), model.text == original else { exit(13) }
+                Shortcut.shared.invokeForTest()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                  guard !panel.isVisible, !window.isVisible else { exit(14) }
+                  print(
+                    "Quick search: current screen, focus, foreground unchanged, six matches, preview, toggle"
+                  )
+                  Shortcut.shared.invokeForTest()
+                  DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { panel.verifyReopen() }
+                }
               }
-              print("Search window: restored")
-              NSApp.terminate(nil)
             }
           }
         }

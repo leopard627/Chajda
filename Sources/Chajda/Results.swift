@@ -93,15 +93,6 @@ private struct FileRow: View {
   let entry: Entry
   @State private var hovering = false
   private var selected: Bool { model.selection == entry.path }
-  private var parent: String {
-    let p = entry.url.deletingLastPathComponent().path
-    if model.demo {
-      let labels = ["Desktop": L("바탕화면"), "Downloads": L("다운로드"), "Documents": L("문서")]
-      let parts = p.components(separatedBy: "/").drop(while: { labels[$0] == nil })
-      return "~/" + parts.map { labels[$0] ?? $0 }.joined(separator: "/")
-    }
-    return (p as NSString).abbreviatingWithTildeInPath
-  }
   private var name: Text {
     let n = entry.url.lastPathComponent.precomposedStringWithCanonicalMapping
     let query = model.text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -132,7 +123,9 @@ private struct FileRow: View {
         .resizable().frame(width: 33, height: 33)
         VStack(alignment: .leading, spacing: 4) {
           name.font(.system(size: 14, weight: .medium)).lineLimit(1).truncationMode(.middle)
-          Text("\u{2066}" + parent + "\u{2069}").font(.system(size: 11.5)).foregroundStyle(
+          Text("\u{2066}" + entry.parentLabel(demo: model.demo) + "\u{2069}").font(
+            .system(size: 11.5)
+          ).foregroundStyle(
             .secondary
           ).lineLimit(1)
             .truncationMode(.middle)
@@ -177,5 +170,17 @@ private struct FileRow: View {
       Button(L("Finder에서 보기")) { model.reveal(entry) }
       Button(L("경로 복사")) { model.copy(entry) }
     }.help(entry.path)
+  }
+}
+
+extension Entry {
+  func parentLabel(demo: Bool) -> String {
+    let p = url.deletingLastPathComponent().path
+    if demo {
+      let labels = ["Desktop": L("바탕화면"), "Downloads": L("다운로드"), "Documents": L("문서")]
+      let parts = p.components(separatedBy: "/").drop(while: { labels[$0] == nil })
+      return "~/" + parts.map { labels[$0] ?? $0 }.joined(separator: "/")
+    }
+    return (p as NSString).abbreviatingWithTildeInPath
   }
 }

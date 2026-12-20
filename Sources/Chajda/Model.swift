@@ -69,7 +69,7 @@ final class Model: ObservableObject {
     "io.alpsoft.chajda/index-v1.json")
   private var pendingSave: DispatchWorkItem?
 
-  private var index: FileIndex?
+  private(set) var index: FileIndex?
   private var watcher: Watcher?
   private var scans = DispatchQueue(label: "chajda.indexing", qos: .utility)
   private let searches = DispatchQueue(label: "chajda.searching", qos: .userInitiated)
