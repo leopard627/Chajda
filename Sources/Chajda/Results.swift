@@ -9,7 +9,7 @@ struct ResultList: View {
       HStack(spacing: 12) {
         Picker(L("종류"), selection: $model.kind) {
           ForEach(Kind.allCases, id: \.self) { k in Text(k.title).tag(k) }
-        }.pickerStyle(.segmented).labelsHidden().frame(width: 174)
+        }.pickerStyle(.segmented).labelsHidden().fixedSize().layoutPriority(1)
         Spacer(minLength: 3)
         Text(String(format: L("%@개"), model.matches.total.formatted())).monospacedDigit()
           .foregroundStyle(.secondary)
@@ -44,8 +44,8 @@ struct ResultList: View {
       }
       HStack(spacing: 10) {
         Text(L("이름 및 위치")).frame(maxWidth: .infinity, alignment: .leading)
-        Text(L("수정일")).frame(width: 118, alignment: .leading)
-        Text(L("크기")).frame(width: 76, alignment: .trailing)
+        Text(L("수정일")).frame(width: 134, alignment: .leading)
+        Text(L("크기")).lineLimit(1).minimumScaleFactor(0.75).frame(width: 76, alignment: .trailing)
         Spacer().frame(width: 27)
       }.padding(.horizontal, 24).font(.system(size: 11.5, weight: .medium))
         .foregroundStyle(.secondary).frame(height: 30)
@@ -108,7 +108,7 @@ private struct FileRow: View {
     let words = [query, model.matches.alternative, query.components(separatedBy: " ").first]
       .compactMap { $0 }
     for w in words where !w.isEmpty {
-      if let r = n.range(of: w, options: .caseInsensitive) {
+      if let r = n.range(of: w, options: [.caseInsensitive, .diacriticInsensitive]) {
         return Text(String(n[..<r.lowerBound])) + Text(String(n[r])).bold().foregroundColor(.jade)
           + Text(String(n[r.upperBound...]))
       }
@@ -117,7 +117,8 @@ private struct FileRow: View {
   }
   private static let formatter: DateFormatter = {
     let f = DateFormatter()
-    f.dateFormat = "yyyy.MM.dd  HH:mm"
+    f.dateStyle = .short
+    f.timeStyle = .short
     return f
   }()
   var body: some View {
@@ -131,13 +132,15 @@ private struct FileRow: View {
         .resizable().frame(width: 33, height: 33)
         VStack(alignment: .leading, spacing: 4) {
           name.font(.system(size: 14, weight: .medium)).lineLimit(1).truncationMode(.middle)
-          Text(parent).font(.system(size: 11.5)).foregroundStyle(.secondary).lineLimit(1)
+          Text("\u{2066}" + parent + "\u{2069}").font(.system(size: 11.5)).foregroundStyle(
+            .secondary
+          ).lineLimit(1)
             .truncationMode(.middle)
         }
       }.frame(maxWidth: .infinity, alignment: .leading)
       Text(Self.formatter.string(from: Date(timeIntervalSince1970: entry.modified)))
         .font(.system(size: 11.5)).monospacedDigit().foregroundStyle(.secondary)
-        .frame(width: 118, alignment: .leading)
+        .frame(width: 134, alignment: .leading)
       Text(
         entry.folder
           ? "—" : ByteCountFormatter.string(fromByteCount: entry.bytes, countStyle: .file)

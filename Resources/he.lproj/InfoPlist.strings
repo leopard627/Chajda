@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "חיפוש בשמות הקבצים והתיקיות בתוך ״מכתבה״.";
+"NSDocumentsFolderUsageDescription" = "חיפוש בשמות הקבצים והתיקיות בתוך ״מסמכים״.";
+"NSDownloadsFolderUsageDescription" = "חיפוש בשמות הקבצים והתיקיות בתוך ״הורדות״.";

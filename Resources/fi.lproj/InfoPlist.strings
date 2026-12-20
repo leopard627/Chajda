@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "Hae tiedostojen ja kansioiden nimiä sijainnista ”Työpöytä”.";
+"NSDocumentsFolderUsageDescription" = "Hae tiedostojen ja kansioiden nimiä sijainnista ”Dokumentit”.";
+"NSDownloadsFolderUsageDescription" = "Hae tiedostojen ja kansioiden nimiä sijainnista ”Lataukset”.";

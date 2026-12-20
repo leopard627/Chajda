@@ -18,6 +18,7 @@ swift Scripts/Icon.swift .build/AppIcon.iconset
 iconutil --convert icns .build/AppIcon.iconset -o "$app/Contents/Resources/AppIcon.icns"
 cp "$bin/Chajda" "$app/Contents/MacOS/Chajda"
 cp Scripts/Info.plist "$app/Contents/Info.plist"
+cp Resources/Credits.rtf "$app/Contents/Resources/"
 cp -R Resources/*.lproj "$app/Contents/Resources/"
 if [[ "$mode" == debug ]]; then plutil -replace CFBundleIdentifier -string io.alpsoft.chajda.debug "$app/Contents/Info.plist"; fi
 if [[ -f LICENSE ]]; then cp LICENSE "$app/Contents/Resources/LICENSE.txt";fi

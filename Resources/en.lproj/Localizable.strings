@@ -1,8 +1,6 @@
 "Finder에서 보기" = "Show in Finder";
 "Finder에서 열기" = "Open in Finder";
 "node_modules, .git, dist, .build 등 빌드 결과와 의존성 폴더를 건너뜁니다." = "Skip dependency and build folders such as node_modules, .git, dist and .build.";
-"⌥ Space 단축키가 다른 앱에서 사용 중입니다." = "Another app is using ⌥ Space. Free the shortcut and reopen Chajda.";
-"⌥ Space 사용 중" = "⌥ Space unavailable";
 "개발용 폴더 제외" = "Skip developer folders";
 "검색 설정" = "Search Settings";
 "검색 설정…" = "Search Settings…";
@@ -22,7 +20,7 @@
 "경로를 복사했어요" = "Path copied";
 "관련도순" = "Relevance";
 "다운로드" = "Downloads";
-"단축키 사용 중" = "Shortcut busy";
+"단축키 사용 중" = "Shortcut in use";
 "목록 새로고침 (⌘R)" = "Reindex (⌘R)";
 "목록을 갱신하지 못했습니다. 검색 위치를 확인하고 다시 시도하세요." = "Couldn’t refresh the index. Check your locations and try again.";
 "문서" = "Documents";
@@ -75,3 +73,6 @@
 "%@개 색인됨" = "%@ indexed";
 "%@개" = "%@ results";
 "열 수 없는 폴더 %@개" = "%@ inaccessible";
+"전역 단축키" = "Global shortcut";
+"끔" = "Off";
+"견적서" = "invoice";

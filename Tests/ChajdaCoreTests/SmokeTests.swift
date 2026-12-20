@@ -92,4 +92,35 @@ final class SmokeTests: XCTestCase {
     XCTAssertEqual(exact.total, 1)
     XCTAssertFalse(exact.fuzzy)
   }
+  func testMultilingualRankingAndCache() throws {
+    _ = try add("Café.pdf")
+    _ = try add("Cafe.pdf")
+    _ = try add("Straße.doc")
+    let index = try FileIndex(roots: [root.path])
+    _ = try index.scan()
+    let cache = root.appendingPathComponent("Cache/index.json")
+    try index.persist(to: cache)
+    // Upgrade a snapshot written before folded keys were introduced.
+    var legacy = try XCTUnwrap(
+      JSONSerialization.jsonObject(with: Data(contentsOf: cache)) as? [Any])
+    legacy[0] = 1
+    var tree = try XCTUnwrap(legacy[2] as? [String: Any])
+    var dirs = try XCTUnwrap(tree["dirs"] as? [String: [[String: Any]]])
+    for (dir, items) in dirs {
+      dirs[dir] = items.map { $0.filter { $0.key != "simplified" } }
+    }
+    tree["dirs"] = dirs
+    legacy[2] = tree
+    try JSONSerialization.data(withJSONObject: legacy).write(to: cache)
+    let restored = try FileIndex(roots: [root.path])
+    _ = try restored.restore(from: cache)
+    for query in ["Cafe", "Café"] {
+      let hits = try restored.search(Query(query + " pdf", fuzzy: false))
+      XCTAssertEqual(hits.total, 2)
+      XCTAssertEqual(hits.items.first?.url.lastPathComponent, query + ".pdf")
+      XCTAssertNil(hits.alternative)
+      XCTAssertFalse(hits.fuzzy)
+    }
+    XCTAssertEqual(try restored.search(Query("STRASSE")).total, 1)
+  }
 }

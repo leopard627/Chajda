@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "Пошук файлів і папок за назвою в «Робочий стіл».";
+"NSDocumentsFolderUsageDescription" = "Пошук файлів і папок за назвою в «Документи».";
+"NSDownloadsFolderUsageDescription" = "Пошук файлів і папок за назвою в «Завантаження».";

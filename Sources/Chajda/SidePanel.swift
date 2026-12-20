@@ -90,40 +90,48 @@ struct SidePanel: View {
       } label: {
         HStack {
           Image(systemName: "gearshape")
-          Text(L("검색 설정"))
+          Text(L("검색 설정")).lineLimit(1).minimumScaleFactor(0.8)
           Spacer()
           Text("⌘ ,").font(.caption)
         }.padding(.horizontal, 19).frame(height: 42).contentShape(Rectangle())
       }
       .buttonStyle(.plain).foregroundStyle(.secondary)
       .popover(isPresented: $model.showOptions, arrowEdge: .trailing) {
-        VStack(alignment: .leading, spacing: 16) {
-          Text(L("검색 설정")).font(.headline)
-          Toggle(L("비슷한 이름 찾기"), isOn: $model.fuzzy)
-          Toggle(L("인덱스 저장"), isOn: $model.persist)
-            .onChange(of: model.persist) { _, _ in model.save() }
-          if model.cacheError { Text(L("인덱스를 저장할 수 없습니다.")).foregroundStyle(.orange) }
-          if model.hotKeyUnavailable {
-            Text(L("⌥ Space 단축키가 다른 앱에서 사용 중입니다.")).foregroundStyle(.orange)
-          }
-          Toggle(L("숨김 파일 및 폴더 포함"), isOn: $model.hidden)
-            .onChange(of: model.hidden) { _, _ in model.save() }
-          Toggle(L("개발용 폴더 제외"), isOn: $model.skipDev)
-            .onChange(of: model.skipDev) { _, _ in model.save() }
-          Text(L("node_modules, .git, dist, .build 등 빌드 결과와 의존성 폴더를 건너뜁니다."))
-            .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-          Divider()
-          Text(L("폴더를 우클릭하면 검색 위치에서 제외할 수 있습니다. 원본 파일은 유지됩니다."))
-          if model.counts.skipped > 0 {
-            Text(L("열 수 없는 폴더가 있습니다. 시스템 설정의 개인정보 보호 및 보안에서 파일 및 폴더 권한을 확인하세요.")).foregroundStyle(
-              .orange)
-          }
-          if !model.watching && !model.roots.isEmpty {
-            Text(L("변경 감지에 실패했습니다. ⌘R로 새로고침하세요.")).foregroundStyle(.orange)
-          }
-          Text(L("인덱스에는 파일명, 경로, 수정일, 크기가 저장됩니다. 저장을 끄면 이 Mac에 저장한 인덱스를 지웁니다.")).foregroundStyle(
-            .secondary)
-        }.toggleStyle(.switch).frame(width: 285, alignment: .leading).padding(20)
+        ScrollView {
+          VStack(alignment: .leading, spacing: 12) {
+            Text(L("검색 설정")).font(.headline)
+            HStack {
+              Text(L("전역 단축키"))
+              Spacer()
+              ShortcutMenu(model: model)
+            }
+            if let issue = model.hotKeyError { Text(issue).foregroundStyle(.orange) }
+            Toggle(L("비슷한 이름 찾기"), isOn: $model.fuzzy)
+            Toggle(L("인덱스 저장"), isOn: $model.persist)
+              .onChange(of: model.persist) { _, _ in model.save() }
+            if model.cacheError { Text(L("인덱스를 저장할 수 없습니다.")).foregroundStyle(.orange) }
+            Toggle(L("숨김 파일 및 폴더 포함"), isOn: $model.hidden)
+              .onChange(of: model.hidden) { _, _ in model.save() }
+            Toggle(L("개발용 폴더 제외"), isOn: $model.skipDev)
+              .onChange(of: model.skipDev) { _, _ in model.save() }
+            Text(L("node_modules, .git, dist, .build 등 빌드 결과와 의존성 폴더를 건너뜁니다."))
+              .font(.callout).foregroundStyle(.secondary).fixedSize(
+                horizontal: false, vertical: true)
+            Divider()
+            Text(L("폴더를 우클릭하면 검색 위치에서 제외할 수 있습니다. 원본 파일은 유지됩니다."))
+            if model.counts.skipped > 0 {
+              Text(L("열 수 없는 폴더가 있습니다. 시스템 설정의 개인정보 보호 및 보안에서 파일 및 폴더 권한을 확인하세요.")).foregroundStyle(
+                .orange)
+            }
+            if !model.watching && !model.roots.isEmpty {
+              Text(L("변경 감지에 실패했습니다. ⌘R로 새로고침하세요.")).foregroundStyle(.orange)
+            }
+            Text(L("인덱스에는 파일명, 경로, 수정일, 크기가 저장됩니다. 저장을 끄면 이 Mac에 저장한 인덱스를 지웁니다.")).foregroundStyle(
+              .secondary)
+            Divider()
+            Link("Alpsoft Inc.", destination: URL(string: "https://alpsoft.io")!)
+          }.toggleStyle(.switch).frame(width: 325, alignment: .leading).padding(20)
+        }.frame(width: 370, height: 410)
       }
     }
   }
@@ -181,13 +189,21 @@ struct Landing: View {
       if model.roots.isEmpty {
         Button(L("폴더 추가")) { model.add() }.buttonStyle(.borderedProminent).padding(.top, 20)
       } else {
-        Text(L("파일 이름이 정확히 기억나지 않아도 괜찮아요."))
-          .font(.system(size: 14)).foregroundStyle(.secondary).padding(.top, 10)
+        Text(L("파일 이름이 정확히 기억나지 않아도 괜찮아요.")).multilineTextAlignment(.center).padding(
+          .horizontal, 14
+        )
+        .font(.system(size: 14)).foregroundStyle(.secondary).padding(.top, 10)
         HStack(spacing: 12) {
-          example("견적서", L("파일명"))
-          example("ㄱㅈㅅ", L("초성"))
-          example("ruswjrtj", L("한영 오타"))
-          example("견적서 pdf", L("확장자"))
+          let sample = L("견적서")
+          example(sample, L("파일명"))
+          if Bundle.main.preferredLocalizations.first == "ko" {
+            example("ㄱㅈㅅ", L("초성"))
+            example("ruswjrtj", L("한영 오타"))
+          } else {
+            example("cafe", "Café")
+            example("ㄱㅈㅅ", L("초성"))
+          }
+          example(sample + " pdf", L("확장자"))
         }.padding(.top, 27)
       }
       Spacer()
@@ -202,7 +218,7 @@ struct Landing: View {
       VStack(spacing: 5) {
         Text(s).font(.system(size: 14, weight: .medium)).foregroundStyle(Color.jade)
         Text(label).font(.system(size: 11.5)).foregroundStyle(.secondary)
-      }.frame(width: 108, height: 62)
+      }.lineLimit(1).minimumScaleFactor(0.75).frame(width: 122, height: 62)
         .background(Color.jade.opacity(0.05), in: RoundedRectangle(cornerRadius: 11))
         .overlay(RoundedRectangle(cornerRadius: 11).stroke(Color.jade.opacity(0.17)))
     }.buttonStyle(.plain)

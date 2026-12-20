@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "Hledání názvů souborů a složek v umístění „Plocha“.";
+"NSDocumentsFolderUsageDescription" = "Hledání názvů souborů a složek v umístění „Dokumenty“.";
+"NSDownloadsFolderUsageDescription" = "Hledání názvů souborů a složek v umístění „Stažené“.";

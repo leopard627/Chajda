@@ -43,7 +43,20 @@ final class Model: ObservableObject {
   @Published var skipDev = true
   @Published var copied = false
   @Published var rowMode = false
-  @Published var hotKeyUnavailable = false
+  @Published var hotKey = HotKey.saved
+  @Published var hotKeyError: String?
+  func choose(_ choice: HotKey?) {
+    guard Shortcut.shared.select(choice) else {
+      hotKeyError = (choice?.label ?? "") + " · " + L("단축키 사용 중")
+      return
+    }
+    hotKey = choice
+    hotKeyError = nil
+    if !demo {
+      UserDefaults.standard.set(
+        choice.flatMap { try? JSONEncoder().encode($0) }, forKey: "globalHotKey")
+    }
+  }
   @Published var cacheError = false
   @Published var persist = UserDefaults.standard.object(forKey: "persist") as? Bool ?? true
   @Published var fuzzy = UserDefaults.standard.object(forKey: "fuzzy") as? Bool ?? true {

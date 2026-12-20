@@ -1,12 +1,19 @@
+import Carbon.HIToolbox
 import ChajdaCore
 import SwiftUI
 
 @main struct ChajdaApp: App {
   @StateObject private var model = Model()
   @NSApplicationDelegateAdaptor(Delegate.self) private var delegate
+  private var appDirection: LayoutDirection {
+    let locale = Bundle.main.preferredLocalizations.first ?? "en"
+    return Locale.Language(identifier: locale).characterDirection == .rightToLeft
+      ? .rightToLeft : .leftToRight
+  }
   var body: some Scene {
     Window(L("찾다"), id: "search") {
       MainView(model: model)
+        .environment(\.layoutDirection, appDirection)
     }
     .defaultSize(width: 950, height: 610)
     .windowStyle(.hiddenTitleBar)
@@ -31,7 +38,7 @@ import SwiftUI
       }
     }
     MenuBarExtra(L("찾다"), systemImage: "doc.text.magnifyingglass") {
-      StatusMenu(model: model)
+      StatusMenu(model: model).environment(\.layoutDirection, appDirection)
     }
   }
 }
@@ -67,7 +74,7 @@ struct MainView: View {
       }
       .background(Color(nsColor: .textBackgroundColor))
     }
-    .frame(minWidth: 805, minHeight: 504)
+    .frame(minWidth: 855, minHeight: 520)
     .ignoresSafeArea(.container, edges: .top)
     .tint(.jade)
     .onAppear {
@@ -75,12 +82,16 @@ struct MainView: View {
       if !model.demo || model.probe {
         let open = openWindow
         let state = model
-        model.hotKeyUnavailable = !Shortcut.shared.register {
+        let registered = Shortcut.shared.register(model.hotKey) {
           Preview.shared.close()
           NSApp.activate(ignoringOtherApps: true)
           open(id: "search")
           state.showOptions = false
           state.focusToken += 1
+        }
+        if !registered {
+          model.hotKeyError = (model.hotKey?.label ?? "") + " · " + L("단축키 사용 중")
+          model.hotKey = nil
         }
       }
       DispatchQueue.main.async { focused = true }
@@ -215,8 +226,12 @@ struct MainView: View {
       }
       Spacer()
       if model.landing {
-        Hint(text: "⌥ Space")
-        Text(model.hotKeyUnavailable ? L("단축키 사용 중") : L("검색창 열기"))
+        if let issue = model.hotKeyError {
+          Text(issue).foregroundStyle(.orange)
+        } else {
+          Text(L("전역 단축키"))
+        }
+        ShortcutMenu(model: model).menuStyle(.borderlessButton)
       } else {
         Hint(text: "Space")
         Text(L("미리보기"))
@@ -227,7 +242,7 @@ struct MainView: View {
       Text(L("열기"))
       Hint(text: "⌘ ↩").padding(.leading, 6)
       Text(L("Finder에서 보기"))
-    }.font(.system(size: 11.5)).foregroundStyle(.secondary)
+    }.lineLimit(1).minimumScaleFactor(0.8).font(.system(size: 11.5)).foregroundStyle(.secondary)
       .padding(.horizontal, 20).frame(height: 42)
   }
   #if DEBUG
@@ -238,7 +253,30 @@ struct MainView: View {
         guard let window = NSApp.windows.first(where: { $0.title == L("찾다") }),
           let row = model.current
         else { exit(2) }
-        print("Hotkey registration:", !model.hotKeyUnavailable)
+        model.choose(nil)
+        let first = HotKey(modifiers: HotKey.groups.last!, code: HotKey.letters[18])
+        let other = HotKey(modifiers: HotKey.groups.last!, code: HotKey.letters[19])
+        model.choose(first)
+        guard Shortcut.shared.active == first else { exit(6) }
+        var competitor: EventHotKeyRef?
+        func reserveOther() -> Bool {
+          RegisterEventHotKey(
+            other.code, other.modifiers, EventHotKeyID(signature: 0x4348_4A45, id: 2),
+            GetApplicationEventTarget(), 0, &competitor) == noErr
+        }
+        guard reserveOther() else { exit(7) }
+        model.choose(other)
+        guard model.hotKeyError != nil, Shortcut.shared.active == first else { exit(8) }
+        UnregisterEventHotKey(competitor)
+        competitor = nil
+        model.choose(other)
+        guard model.hotKeyError == nil, Shortcut.shared.active == other else { exit(9) }
+        model.choose(nil)
+        guard Shortcut.shared.active == nil, reserveOther() else { exit(10) }
+        UnregisterEventHotKey(competitor)
+        competitor = nil
+        model.choose(first)
+        print("Hotkey: enabled, conflict retained previous, reassigned, disabled, re-enabled")
         model.rowMode = true
         Preview.shared.toggle(row.url)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {

@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "Fájlok és mappák keresése név szerint itt: „Íróasztal”.";
+"NSDocumentsFolderUsageDescription" = "Fájlok és mappák keresése név szerint itt: „Dokumentumok”.";
+"NSDownloadsFolderUsageDescription" = "Fájlok és mappák keresése név szerint itt: „Letöltések”.";

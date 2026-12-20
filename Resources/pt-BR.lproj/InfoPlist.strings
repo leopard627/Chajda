@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "Buscar arquivos e pastas por nome em “Mesa”.";
+"NSDocumentsFolderUsageDescription" = "Buscar arquivos e pastas por nome em “Documentos”.";
+"NSDownloadsFolderUsageDescription" = "Buscar arquivos e pastas por nome em “Downloads”.";

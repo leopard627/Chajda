@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "Cercare file e cartelle per nome in “Scrivania”.";
+"NSDocumentsFolderUsageDescription" = "Cercare file e cartelle per nome in “Documenti”.";
+"NSDownloadsFolderUsageDescription" = "Cercare file e cartelle per nome in “Download”.";

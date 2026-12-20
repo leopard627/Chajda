@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "“Masaüstü” içindeki dosya ve klasör adlarını ara.";
+"NSDocumentsFolderUsageDescription" = "“Belgeler” içindeki dosya ve klasör adlarını ara.";
+"NSDownloadsFolderUsageDescription" = "“İndirilenler” içindeki dosya ve klasör adlarını ara.";

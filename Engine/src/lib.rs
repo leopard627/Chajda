@@ -1,4 +1,5 @@
 //! The Swift owner outlives all jobs. Calls share the index via a read/write lock.
+mod fold;
 mod hangul;
 mod index;
 mod search;

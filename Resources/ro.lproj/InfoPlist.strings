@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "Caută fișiere și dosare după nume în „Desktop”.";
+"NSDocumentsFolderUsageDescription" = "Caută fișiere și dosare după nume în „Documente”.";
+"NSDownloadsFolderUsageDescription" = "Caută fișiere și dosare după nume în „Descărcări”.";

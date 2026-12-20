@@ -36,6 +36,7 @@ pub struct Results {
     pub millis: f64,
 }
 struct Term {
+    simplified: Option<String>,
     key: String,
     ext: Option<String>,
     initial: bool,
@@ -98,6 +99,7 @@ impl Term {
         let initial = is_initials(&key);
         let alternative = correction(&raw);
         Self {
+            simplified: crate::fold::simplified(&key),
             key,
             initial,
             alternative,
@@ -185,7 +187,14 @@ impl Term {
         if self.initial {
             return score(item.initials.as_ref()?, &self.key);
         }
-        score(&item.key, self.alternative.as_ref()?).map(|s| s + 3)
+        if item.simplified.is_some() || self.simplified.is_some() {
+            let name = item.simplified.as_deref().unwrap_or(&item.key);
+            let query = self.simplified.as_deref().unwrap_or(&self.key);
+            if let Some(d) = score(name, query) {
+                return Some(d + 3);
+            }
+        }
+        score(&item.key, self.alternative.as_ref()?).map(|s| s + 6)
     }
 }
 struct Match<'a> {
@@ -213,7 +222,7 @@ impl Engine {
                     continue;
                 }
                 if let Some(score) = term.score(item) {
-                    corrected |= score >= 3;
+                    corrected |= score >= 6;
                     hits.push(Match { dir, item, score });
                 }
             }
@@ -236,7 +245,7 @@ impl Engine {
                             hits.push(Match {
                                 dir,
                                 item,
-                                score: 6,
+                                score: 9,
                             });
                         }
                     }
@@ -284,6 +293,42 @@ impl Engine {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn multilingual_search() {
+        for (query, name) in [
+            ("cafe", "Café"),
+            ("café", "CAFE"),
+            ("strasse", "Straße"),
+            ("ca phe", "Cà phê"),
+            ("dang", "Đặng"),
+            ("lodz", "Łódź"),
+            ("sao paulo", "São Paulo"),
+            ("istanbul", "İstanbul"),
+            ("αθηνα", "Αθήνα"),
+            ("σος", "ΣΟΣ"),
+            ("елка", "Ёлка"),
+            ("سلام", "سَلَام"),
+            ("שלום", "שָׁלוֹם"),
+            ("が", "が"),
+            ("हिंदी", "हिंदी"),
+            ("한글", "한글"),
+        ] {
+            let f = Item::new(format!("{name}.pdf"), false, 0, 0);
+            assert!(Term::parse(query).score(&f).is_some(), "{query} {name}");
+            assert!(Term::parse(&format!("{query} jpg")).score(&f).is_none());
+        }
+        for (query, name) in [
+            ("か", "が"),
+            ("и", "й"),
+            ("कि", "की"),
+            ("বাল", "বল"),
+            ("ขา", "ค่า"),
+        ] {
+            assert!(Term::parse(query)
+                .score(&Item::new(name.into(), false, 0, 0))
+                .is_none());
+        }
+    }
     #[test]
     fn one_typo() {
         let file = Item::new("서울 견적서.pdf".into(), false, 0, 0);

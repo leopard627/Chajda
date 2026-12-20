@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "搜尋「桌面」中的檔案和檔案夾名稱。";
+"NSDocumentsFolderUsageDescription" = "搜尋「文件」中的檔案和檔案夾名稱。";
+"NSDownloadsFolderUsageDescription" = "搜尋「下載項目」中的檔案和檔案夾名稱。";

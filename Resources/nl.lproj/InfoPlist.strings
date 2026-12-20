@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "Zoek bestanden en mappen op naam in ‘Bureaublad’.";
+"NSDocumentsFolderUsageDescription" = "Zoek bestanden en mappen op naam in ‘Documenten’.";
+"NSDownloadsFolderUsageDescription" = "Zoek bestanden en mappen op naam in ‘Downloads’.";

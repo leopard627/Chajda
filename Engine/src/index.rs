@@ -21,6 +21,8 @@ pub struct Options {
 pub struct Item {
     pub name: String,
     pub key: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub simplified: Option<String>,
     pub initials: Option<String>,
     pub folder: bool,
     pub modified: u64,
@@ -32,6 +34,7 @@ impl Item {
         let initials = hangul::initials(&key);
         Self {
             name,
+            simplified: crate::fold::simplified(&key),
             key,
             initials,
             folder,
@@ -251,12 +254,21 @@ impl Engine {
     }
     pub fn snapshot(&self) -> Option<String> {
         let tree = self.tree.read().ok()?;
-        serde_json::to_string(&(1u32, &self.options, &*tree)).ok()
+        serde_json::to_string(&(2u32, &self.options, &*tree)).ok()
     }
     pub fn restore(&self, bytes: &[u8]) -> Option<Stats> {
-        let (version, options, tree): (u32, Options, Tree) = serde_json::from_slice(bytes).ok()?;
-        if version != 1 || self.options != options || self.cancelled.load(Ordering::Relaxed) {
+        let (version, options, mut tree): (u32, Options, Tree) =
+            serde_json::from_slice(bytes).ok()?;
+        if !(1..=2).contains(&version)
+            || self.options != options
+            || self.cancelled.load(Ordering::Relaxed)
+        {
             return None;
+        }
+        if version == 1 {
+            for item in tree.dirs.values_mut().flatten() {
+                item.simplified = crate::fold::simplified(&item.key);
+            }
         }
         // Reject malformed paths even if the local cache was edited by hand.
         for (dir, files) in &tree.dirs {

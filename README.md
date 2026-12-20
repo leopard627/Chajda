@@ -1,14 +1,14 @@
 # Chajda · 찾다
 
-English · [한국어](README.ko.md)
+English · [한국어](README.ko.md) · Developed by [Alpsoft Inc.](https://alpsoft.io)
 
 Find files and folders by name on your Mac. Type Korean initials, leave out spaces, or keep typing when the keyboard is still set to English. Chajda runs locally with a Rust search engine and a SwiftUI interface.
 
-![Chajda showing similar names for a misspelled Korean filename, using sample files](Docs/search-en.png)
+![Chajda showing Café files for a search for cafe](Docs/search-en.png)
 
 ## Install
 
-macOS 14 or later · Apple Silicon and Intel · English and Korean
+macOS 14 or later · Apple Silicon and Intel · 30 languages
 
 The universal app is signed with Developer ID and notarized by Apple. Install it from Homebrew or [download the ZIP](https://github.com/leopard627/Chajda/releases/latest).
 
@@ -38,6 +38,12 @@ chajda
 
 If you already use rustup, you can replace the install line with `HOMEBREW_CHAJDA_RUST_BIN="$(dirname "$(rustup which cargo)")" brew install --formula --with-local-rust leopard627/tap/chajda-source`. Use `brew uninstall leopard627/tap/chajda-source` to remove this build.
 
+## Languages
+
+The app follows your macOS language preference. Choose a different language for Chajda in **System Settings → General → Language & Region → Applications**, then reopen the app.
+
+Arabic, Bengali, Chinese (Simplified and Traditional), Czech, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian Bokmål, Polish, Portuguese (Brazil), Romanian, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese. Arabic and Hebrew use a right-to-left layout.
+
 ## Search
 
 | Try | What it finds |
@@ -46,16 +52,18 @@ If you already use rustup, you can replace the install line with `HOMEBREW_CHAJD
 | `ㄱㅈㅅ` | Korean initial consonants, including `견적서` and `기준서` |
 | `ruswjrtj` | The literal text plus the Korean two-set keyboard equivalent `견적서` |
 | `견젹서` | A similar spelling such as `견적서` when exact search is empty |
+| `cafe`, `strasse`, `dang` | Café, Straße, Đặng |
+| `سلام`, `שלום` | Arabic and Hebrew names with optional vowel marks |
 | `report pdf` | PDFs whose names contain “report” |
 | `.xlsx` | All files with that extension |
 
-Spaces are ignored inside a name. Use a final space and a dotted extension to filter by any extension. Similar-name search allows one changed Korean jamo in a query of at least three syllables, or one substituted ASCII letter in a word of at least five letters. You can disable it in Search Settings.
+Relevance sorting puts original spelling ahead of accent-insensitive matches. The engine uses additional search keys for Latin and Greek accents, select letter variants, Arabic vowel marks and Hebrew niqqud. It preserves Japanese voicing marks and Indic vowel signs. Spaces are ignored inside a name. Use a final space and a dotted extension to filter by any extension. Similar-name search allows one changed Korean jamo in a query of at least three syllables, or one substituted ASCII letter in a word of at least five letters. You can disable it in Search Settings.
 
 ## Keyboard
 
 | Shortcut | Action |
 | --- | --- |
-| ⌥ Space | Show search from any app while Chajda is running |
+| Global shortcut | Off by default. Choose ⌥ Space or another combination to open search from other apps. |
 | ⌘F | Focus search |
 | ↑ ↓ | Select a result |
 | Space | Toggle Quick Look after selecting a row with the mouse or arrow keys |
@@ -68,7 +76,7 @@ Spaces are ignored inside a name. Use a final space and a dotted extension to fi
 | ⌘, | Search settings |
 | ⌘Q | Quit |
 
-Closing the window keeps the menu bar item and file watcher running. If another app owns ⌥ Space, use the menu bar item or release the shortcut and relaunch Chajda.
+Closing the window keeps the menu bar item and file watcher running. Choose **Global shortcut** at the bottom of the start screen or in Search Settings (⌘,). If another app has registered your new combination, the previous working shortcut stays active. Select **Off** to release it. Users upgrading from 0.2.x can re-enable ⌥ Space here.
 
 ## Privacy
 
@@ -90,6 +98,6 @@ open dist/Chajda.app
 
 For a local universal build, run `rustup target add aarch64-apple-darwin x86_64-apple-darwin` and `make universal`. Local builds use ad hoc signing. The Rust static library is linked through a C interface. Run `make engine` before using Swift Package Manager directly.
 
-`make demo` renders a screenshot with temporary example files. `CHAJDA_PROBE=1 Scripts/demo.sh` checks the shortcut registration, preview panel, background lifetime and window reopening on a logged-in Mac. Quit other copies first to free the shortcut. Normal tests use temporary files. The optional `CHAJDA_SAMPLE=1 make test` reads filenames in the three default locations and reports aggregate counts and timings.
+`make demo` renders a screenshot with temporary example files. `CHAJDA_PROBE=1 Scripts/demo.sh` checks the shortcut registration, preview panel, background lifetime and window reopening on a logged-in Mac. The probe reserves two test combinations temporarily and checks conflict handling and release. Normal tests use temporary files. The optional `CHAJDA_SAMPLE=1 make test` reads filenames in the three default locations and reports aggregate counts and timings.
 
 [MIT license](LICENSE) · [Third-party notices](THIRD-PARTY.txt)

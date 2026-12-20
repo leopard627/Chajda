@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "Tìm tên tệp và thư mục trong “Màn hình nền”.";
+"NSDocumentsFolderUsageDescription" = "Tìm tên tệp và thư mục trong “Tài liệu”.";
+"NSDownloadsFolderUsageDescription" = "Tìm tên tệp và thư mục trong “Tải về”.";

@@ -1,0 +1,5 @@
+"CFBundleName" = "Chajda";
+"CFBundleDisplayName" = "Chajda";
+"NSDesktopFolderUsageDescription" = "Wyszukiwanie nazw plików i folderów w lokalizacji „Biurko”.";
+"NSDocumentsFolderUsageDescription" = "Wyszukiwanie nazw plików i folderów w lokalizacji „Dokumenty”.";
+"NSDownloadsFolderUsageDescription" = "Wyszukiwanie nazw plików i folderów w lokalizacji „Pobrane”.";
