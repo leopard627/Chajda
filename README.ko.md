@@ -11,9 +11,13 @@ macOS에서 한글 파일과 폴더를 이름으로 찾는 검색 앱입니다. 
 macOS 14 이상에서 Apple Silicon과 Intel Mac을 지원합니다. [Homebrew](https://brew.sh/)로 설치하세요.
 
 ```sh
+brew tap leopard627/tap
+brew trust --cask leopard627/tap/chajda
 brew install --cask leopard627/tap/chajda
 open -a Chajda
 ```
+
+`brew trust`는 찾다 설치 파일에만 적용됩니다. 구버전 Homebrew에서 이 명령을 지원하지 않으면 해당 줄을 건너뛰세요.
 
 [릴리스](https://github.com/leopard627/Chajda/releases/latest)에서 공용 ZIP을 내려받아 Chajda.app을 응용 프로그램 폴더에 옮겨도 됩니다. 창을 닫아도 메뉴 막대에서 계속 실행됩니다. 완전히 종료하려면 ⌘Q를 누르세요. 화면 언어는 macOS의 언어 및 지역 설정을 따릅니다.
 

@@ -11,9 +11,13 @@ Find files and folders by name on your Mac. Type Korean initials, leave out spac
 macOS 14 or later · Apple Silicon and Intel · English and Korean
 
 ```sh
+brew tap leopard627/tap
+brew trust --cask leopard627/tap/chajda
 brew install --cask leopard627/tap/chajda
 open -a Chajda
 ```
+
+The trust step applies only to the Chajda cask. On older Homebrew versions without a `trust` command, skip that line.
 
 Alternatively, download the universal ZIP from [Releases](https://github.com/leopard627/Chajda/releases/latest) and move Chajda.app to Applications. To update or remove a Homebrew installation, use `brew upgrade --cask leopard627/tap/chajda` or `brew uninstall --cask leopard627/tap/chajda`. Use `--zap` with uninstall to remove the index and preferences too.
 
