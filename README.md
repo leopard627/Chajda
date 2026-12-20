@@ -10,6 +10,19 @@ Find files and folders by name on your Mac. Type Korean initials, leave out spac
 
 macOS 14 or later · Apple Silicon and Intel · English and Korean
 
+**Version 0.2.0 is not Apple-notarized.** macOS may block the prebuilt app. To build locally with Homebrew and Xcode, use the following commands. Homebrew installs Rust as a build dependency.
+
+```sh
+brew tap leopard627/tap
+brew trust --formula leopard627/tap/chajda-source
+brew install --formula leopard627/tap/chajda-source
+chajda
+```
+
+If you already use rustup, you can replace the install line with `HOMEBREW_CHAJDA_RUST_BIN="$(dirname "$(rustup which cargo)")" brew install --formula --with-local-rust leopard627/tap/chajda-source`. Use `brew uninstall leopard627/tap/chajda-source` to remove this build.
+
+### Prebuilt app
+
 ```sh
 brew tap leopard627/tap
 brew trust --cask leopard627/tap/chajda

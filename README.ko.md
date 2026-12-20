@@ -10,6 +10,19 @@ macOS에서 한글 파일과 폴더를 이름으로 찾는 검색 앱입니다. 
 
 macOS 14 이상에서 Apple Silicon과 Intel Mac을 지원합니다. [Homebrew](https://brew.sh/)로 설치하세요.
 
+**0.2.0은 Apple 공증 전 버전입니다.** macOS가 배포용 앱의 실행을 차단할 수 있습니다. Xcode가 설치된 맥에서는 다음 명령으로 소스를 빌드해 실행할 수 있습니다. Homebrew가 빌드에 필요한 Rust도 설치합니다.
+
+```sh
+brew tap leopard627/tap
+brew trust --formula leopard627/tap/chajda-source
+brew install --formula leopard627/tap/chajda-source
+chajda
+```
+
+이미 rustup을 쓴다면 설치 줄을 `HOMEBREW_CHAJDA_RUST_BIN="$(dirname "$(rustup which cargo)")" brew install --formula --with-local-rust leopard627/tap/chajda-source`로 바꾸면 됩니다. 제거하려면 `brew uninstall leopard627/tap/chajda-source`를 실행하세요.
+
+### 미리 빌드된 앱
+
 ```sh
 brew tap leopard627/tap
 brew trust --cask leopard627/tap/chajda
