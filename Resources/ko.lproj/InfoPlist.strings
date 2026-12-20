@@ -1,0 +1,5 @@
+"CFBundleName" = "찾다";
+"CFBundleDisplayName" = "찾다";
+"NSDesktopFolderUsageDescription" = "바탕화면 폴더의 파일 이름을 검색하기 위해 접근합니다.";
+"NSDocumentsFolderUsageDescription" = "문서 폴더의 파일 이름을 검색하기 위해 접근합니다.";
+"NSDownloadsFolderUsageDescription" = "다운로드 폴더의 파일 이름을 검색하기 위해 접근합니다.";

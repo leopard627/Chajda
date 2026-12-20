@@ -1,0 +1,13 @@
+.DS_Store
+.build/
+.swiftpm/
+Engine/target/
+dist/
+*.xcuserstate
+.env
+.env.*
+*.p8
+*.p12
+*.key
+*.keychain-db
+*.mobileprovision
