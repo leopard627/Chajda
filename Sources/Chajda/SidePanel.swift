@@ -27,14 +27,23 @@ struct Hint: View {
   }
 }
 
+struct ChajdaIcon: View {
+  let size: CGFloat
+
+  var body: some View {
+    if let image = NSImage(named: "AppIcon") ?? NSApp.applicationIconImage {
+      Image(nsImage: image).resizable().scaledToFit().frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
+  }
+}
+
 struct SidePanel: View {
   @ObservedObject var model: Model
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
       HStack(spacing: 10) {
-        if let image = NSImage(named: "AppIcon") ?? NSApp.applicationIconImage {
-          Image(nsImage: image).resizable().frame(width: 39, height: 39)
-        }
+        ChajdaIcon(size: 39)
         Text(L("찾다")).font(.system(size: 22, weight: .bold))
       }.padding(.leading, 16).padding(.top, 45).padding(.bottom, 22)
       Text(L("검색 위치")).font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary)

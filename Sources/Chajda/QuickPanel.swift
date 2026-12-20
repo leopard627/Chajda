@@ -78,6 +78,11 @@ final class QuickPanel: NSPanel, NSTextFieldDelegate, ObservableObject {
     resize()
     let locale = Bundle.main.preferredLocalizations.first ?? "en"
     let rtl = Locale.Language(identifier: locale).characterDirection == .rightToLeft
+    #if DEBUG
+      if model.probe, ProcessInfo.processInfo.environment["CHAJDA_PROBE_DARK"] == "1" {
+        appearance = NSAppearance(named: .darkAqua)
+      }
+    #endif
     let host = NSHostingView(
       rootView: QuickView(panel: self, model: model)
         .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight))
@@ -250,6 +255,7 @@ final class QuickPanel: NSPanel, NSTextFieldDelegate, ObservableObject {
     }
     func verifyReopen() {
       guard ready, field.stringValue.isEmpty, !expanded else { exit(15) }
+      captureForTest("CHAJDA_QUICK_EMPTY_SHOT")
       typeForTest("preview")
       DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
         guard self.current?.url.lastPathComponent == "preview.txt",
@@ -264,9 +270,8 @@ final class QuickPanel: NSPanel, NSTextFieldDelegate, ObservableObject {
         }
       }
     }
-    func checkForTest() -> Bool {
-      guard ready, results.items.count == 6, !pending else { return false }
-      if let file = ProcessInfo.processInfo.environment["CHAJDA_QUICK_SHOT"],
+    private func captureForTest(_ key: String) {
+      if let file = ProcessInfo.processInfo.environment[key],
         let view = contentView,
         let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds)
       {
@@ -274,6 +279,10 @@ final class QuickPanel: NSPanel, NSTextFieldDelegate, ObservableObject {
         try? bitmap.representation(using: .png, properties: [:])?.write(
           to: URL(fileURLWithPath: file))
       }
+    }
+    func checkForTest() -> Bool {
+      guard ready, results.items.count == 6, !pending else { return false }
+      captureForTest("CHAJDA_QUICK_SHOT")
       return handle(125, []) && selected == 1 && handle(49, []) && previewing && handle(53, [])
         && !previewing && ready
     }
@@ -302,8 +311,11 @@ private struct QuickView: View {
   var body: some View {
     VStack(spacing: 0) {
       HStack(spacing: 14) {
-        Image(systemName: "magnifyingglass").font(.system(size: 24, weight: .medium))
-          .foregroundStyle(Color.jade)
+        HStack(spacing: 5) {
+          ChajdaIcon(size: 42)
+          Text(L("찾다")).font(.system(size: 17, weight: .semibold)).fixedSize()
+        }
+        Divider().frame(height: 24)
         InputField(field: panel.field).frame(height: 30).frame(maxWidth: .infinity)
         if panel.pending || model.busy { ProgressView().controlSize(.small) }
         Button {
@@ -311,7 +323,7 @@ private struct QuickView: View {
         } label: {
           Hint(text: "esc")
         }.buttonStyle(.plain)
-      }.padding(.horizontal, 20).frame(height: 68)
+      }.padding(.leading, 12).padding(.trailing, 18).frame(height: 68)
       if panel.expanded {
         Divider()
         if panel.previewing, let entry = panel.current {

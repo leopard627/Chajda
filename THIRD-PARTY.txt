@@ -1,4 +1,4 @@
-Chajda 0.3.1 — Rust dependencies and build dependencies
+Chajda 0.3.2 — Rust dependencies and build dependencies
 
 ======================================================================
 itoa 1.0.19  (MIT OR Apache-2.0)
